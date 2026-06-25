@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build a Flappy Bird Clone in Vanilla JavaScript</title>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', sans-serif; }
+        .flappy-bird-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #1a1a2e;
+            position: relative;
+        }
+        .score-board {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 #000;
+            z-index: 10;
+        }
+        #flappy-canvas {
+            background-color: #70c5ce;
+            border: 4px solid #2c3e50;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            display: block;
+        }
+        .start-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            pointer-events: none;
+            border: 3px solid #2c3e50;
+        }
+        .start-screen h2 {
+            margin: 0 0 15px 0;
+            color: #e74c3c;
+            font-size: 32px;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+        .start-screen p {
+            margin: 0;
+            color: #34495e;
+            font-size: 16px;
+            font-weight: 600;
+        }
+    </style>
+
+            <meta name="description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="robots" content="index, follow">
+            <meta property="og:title" content="Build a Flappy Bird Clone in Vanilla JavaScript">
+            <meta property="og:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta property="og:image" content="https://codescompiler.com/images/posts/build-a-flappy-bird-clone-in-vanilla-javascript-3.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="Build a Flappy Bird Clone in Vanilla JavaScript">
+            <meta name="twitter:description" content="A beautiful component imported via Developer Studio AI.">
+            <meta name="twitter:image" content="https://codescompiler.com/images/posts/build-a-flappy-bird-clone-in-vanilla-javascript-3.png">
+          </head>
+<body>
+
+<!-- ── CODESCOMPILER DEMO HEADER ── -->
+<style>
+  #cc-demo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    background: #1a1b26;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999999;
+  }
+  #cc-demo-header a { text-decoration: none; color: white; }
+  .cc-logo { font-size: 14px; font-weight: 900; }
+  .cc-logo span { color: #04aa6d; }
+  .cc-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 12px; }
+  .cc-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.65); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-actions { display: flex; gap: 8px; }
+  .cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: rgba(255,255,255,0.7);
+  }
+  .cc-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+  .cc-btn svg { width: 14px; height: 14px; }
+  @media (max-width: 600px) {
+    .cc-title { display: none; }
+    .cc-btn span { display: none; }
+  }
+</style>
+<header id="cc-demo-header">
+  <div style="display: flex; align-items: center; overflow: hidden;">
+    <a href="https://codescompiler.com" class="cc-logo" target="_blank" rel="dofollow"><span>Codes</span>Compiler</a>
+    <div class="cc-sep"></div>
+    <h1 class="cc-title" title="Build a Flappy Bird Clone in Vanilla JavaScript" style="margin: 0; font-size: 13px; font-weight: 600;">📺 Build a Flappy Bird Clone in Vanilla JavaScript</h1>
+  </div>
+  <div class="cc-actions">
+    <a href="https://codescompiler.com/blog/build-a-flappy-bird-clone-in-vanilla-javascript-3" class="cc-btn" target="_blank" rel="dofollow" title="Read the full post">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      <span>Back to Post</span>
+    </a>
+    <a href="index.html" class="cc-btn" target="_blank" download="build-a-flappy-bird-clone-in-vanilla-javascript-3.html" title="Download source file">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <span>Download</span>
+    </a>
+    <button onclick="document.getElementById('cc-demo-header').style.display='none'" class="cc-btn" title="Hide header for fullscreen view">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      <span>Fullscreen</span>
+    </button>
+  </div>
+</header>
+<!-- ================================== -->
+
+    <div class="flappy-bird-container">
+        <div class="score-board">Score: <span id="fb-score">0</span></div>
+        <canvas id="flappy-canvas" width="320" height="480"></canvas>
+        <div class="start-screen" id="fb-start">
+            <h2>Flappy Bird</h2>
+            <p>Click or press Space to start/jump</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('flappy-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const scoreElement = document.getElementById('fb-score');
+            const startScreen = document.getElementById('fb-start');
+
+            let frames = 0, score = 0, gameState = 'start', animationId;
+
+            const bird = {
+                x: 50, y: 150, w: 34, h: 24, radius: 12,
+                velocity: 0, gravity: 0.25, jump: -4.6,
+                draw() {
+                    ctx.fillStyle = '#f1c40f';
+                    ctx.beginPath();
+                    ctx.arc(this.x + this.w/2, this.y + this.h/2, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.beginPath();
+                    ctx.arc(this.x + this.w/2 + 5, this.y + this.h/2 - 4, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = 'black';
+                    ctx.beginPath();
+                    ctx.arc(this.x + this.w/2 + 6, this.y + this.h/2 - 4, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#e67e22';
+                    ctx.fillRect(this.x + this.w/2 + 4, this.y + this.h/2 + 2, 10, 6);
+                },
+                update() {
+                    this.velocity += this.gravity;
+                    this.y += this.velocity;
+                    if (this.y + this.h >= canvas.height - 112) {
+                        this.y = canvas.height - 112 - this.h;
+                        gameState = 'over';
+                    }
+                    if (this.y <= 0) {
+                        this.y = 0;
+                        this.velocity = 0;
+                    }
+                },
+                flap() { this.velocity = this.jump; }
+            };
+
+            const pipes = {
+                position: [], w: 53, gap: 120, dx: 2,
+                draw() {
+                    for (let i = 0; i < this.position.length; i++) {
+                        let p = this.position[i];
+                        let bottomYPos = p.y + this.gap;
+                        ctx.fillStyle = '#2ecc71';
+                        ctx.fillRect(p.x, 0, this.w, p.y);
+                        ctx.fillRect(p.x, bottomYPos, this.w, canvas.height - 112 - bottomYPos);
+                        ctx.strokeStyle = '#27ae60';
+                        ctx.lineWidth = 2;
+                        ctx.strokeRect(p.x, 0, this.w, p.y);
+                        ctx.strokeRect(p.x, bottomYPos, this.w, canvas.height - 112 - bottomYPos);
+                    }
+                },
+                update() {
+                    if (frames % 100 === 0) {
+                        this.position.push({
+                            x: canvas.width,
+                            y: Math.max(50, Math.random() * (canvas.height - 112 - this.gap - 50))
+                        });
+                    }
+                    for (let i = 0; i < this.position.length; i++) {
+                        let p = this.position[i];
+                        p.x -= this.dx;
+                        if (bird.x + bird.w > p.x && bird.x < p.x + this.w && 
+                            (bird.y < p.y || bird.y + bird.h > p.y + this.gap)) {
+                            gameState = 'over';
+                        }
+                        if (p.x + this.w === bird.x && p.x + this.w > bird.x - this.dx) {
+                            score++;
+                            scoreElement.innerText = score;
+                        }
+                        if (p.x + this.w <= 0) this.position.shift();
+                    }
+                },
+                reset() { this.position = []; }
+            };
+
+            const ground = {
+                x: 0, y: canvas.height - 112, w: canvas.width, h: 112, dx: 2,
+                draw() {
+                    ctx.fillStyle = '#ded895';
+                    ctx.fillRect(this.x, this.y, this.w, this.h);
+                    ctx.fillStyle = '#73bf2e';
+                    ctx.fillRect(this.x, this.y, this.w, 10);
+                    ctx.fillRect(this.x + this.w, this.y, this.w, this.h);
+                    ctx.fillRect(this.x + this.w, this.y, this.w, 10);
+                },
+                update() { this.x = (this.x - this.dx) % (this.w); }
+            };
+
+            function draw() {
+                ctx.fillStyle = '#70c5ce';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                pipes.draw();
+                ground.draw();
+                bird.draw();
+            }
+
+            function update() {
+                if (gameState === 'play') {
+                    bird.update();
+                    pipes.update();
+                    ground.update();
+                }
+            }
+
+            function loop() {
+                update();
+                draw();
+                frames++;
+                if (gameState !== 'over') {
+                    animationId = requestAnimationFrame(loop);
+                } else {
+                    startScreen.style.display = 'block';
+                    startScreen.innerHTML = '<h2>Game Over</h2><p>Score: ' + score + '</p><p>Click to restart</p>';
+                }
+            }
+
+            function reset() {
+                bird.y = 150; bird.velocity = 0;
+                pipes.reset();
+                score = 0; scoreElement.innerText = score;
+                frames = 0;
+            }
+
+            function control() {
+                if (gameState === 'start') {
+                    gameState = 'play';
+                    startScreen.style.display = 'none';
+                    loop();
+                    bird.flap();
+                } else if (gameState === 'play') {
+                    bird.flap();
+                } else if (gameState === 'over') {
+                    reset();
+                    gameState = 'start';
+                    startScreen.style.display = 'block';
+                    startScreen.innerHTML = '<h2>Flappy Bird</h2><p>Click or press Space to start</p>';
+                    draw();
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space') { e.preventDefault(); control(); }
+            });
+            canvas.addEventListener('mousedown', control);
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault(); control();
+            }, {passive: false});
+
+            draw();
+        });
+    </script>
+
+</body></html>
